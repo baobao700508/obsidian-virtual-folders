@@ -1,6 +1,6 @@
 {
   "name": "obsidian-virtual-folders",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Obsidian plugin that renders read-only virtual folder trees from Markdown frontmatter.",
   "main": "main.js",
   "scripts": {
