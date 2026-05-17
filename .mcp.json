@@ -1,0 +1,48 @@
+{
+  "mcpServers": {
+    "deepwiki": {
+      "type": "http",
+      "url": "https://mcp.deepwiki.com/mcp"
+    },
+    "exa": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "exa-mcp-server"
+      ],
+      "env": {
+        "EXA_API_KEY": "d1792b5e-9e86-4160-ab16-490413c05a1d"
+      }
+    },
+    "playwright": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "@playwright/mcp@latest"
+      ],
+      "env": {}
+    },
+    "context7": {
+      "type": "http",
+      "url": "https://mcp.context7.com/mcp",
+      "headers": {
+        "CONTEXT7_API_KEY": "ctx7sk-4f7cc6cf-a15c-4d2e-97c8-06c5b8a4d856"
+      }
+    },
+    "augment-context-engine": {
+      "command": "bash",
+      "args": [
+        "-c",
+        "auggie --mcp -m default -w \"${WORKSPACE_FOLDER_PATHS%%,*}\""
+      ]
+    },
+    "magic-mcp": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@21st-dev/magic@latest",
+        "API_KEY=\"6681578b55f7c27794d9d92a6f47ec29b6f7560b36b9f43223e32fe15e64a3c7\""
+      ]
+    }
+  }
+}

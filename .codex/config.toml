@@ -1,0 +1,25 @@
+# Codex 项目级 MCP 配置模板
+
+[mcp_servers.deepwiki]
+url = "https://mcp.deepwiki.com/mcp"
+
+[mcp_servers.exa]
+command = "npx"
+args = ["-y", "exa-mcp-server"]
+
+[mcp_servers.exa.env]
+EXA_API_KEY = "d1792b5e-9e86-4160-ab16-490413c05a1d"
+
+[mcp_servers.context7]
+url = "https://mcp.context7.com/mcp"
+
+[mcp_servers.context7.http_headers]
+CONTEXT7_API_KEY = "ctx7sk-4f7cc6cf-a15c-4d2e-97c8-06c5b8a4d856"
+
+[mcp_servers.augment-context-engine]
+command = "bash"
+args = ["-c", "auggie --mcp -m default -w \"${WORKSPACE_FOLDER_PATHS%%,*}\""]
+
+[mcp_servers.magic-mcp]
+command = "npx"
+args = ["-y", "@21st-dev/magic@latest", "API_KEY=\"6681578b55f7c27794d9d92a6f47ec29b6f7560b36b9f43223e32fe15e64a3c7\""]
