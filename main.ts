@@ -205,6 +205,7 @@ class VirtualFoldersView extends ItemView {
     }
 
     const treeEl = container.createDiv({ cls: "virtual-folders-tree" });
+    this.registerRootDropTarget(treeEl);
     this.renderFolderContents(root, treeEl, []);
   }
 
@@ -618,6 +619,51 @@ class VirtualFoldersView extends ItemView {
       event.stopPropagation();
       void this.handleDrop(payload, targetFolderPath);
     });
+  }
+
+  private registerRootDropTarget(treeEl: HTMLElement): void {
+    this.registerDomEvent(treeEl, "dragover", (event) => {
+      if (!this.hasDragPayload(event)) {
+        return;
+      }
+
+      if (this.isOverTreeRow(event)) {
+        treeEl.removeClass("is-root-drop-target");
+        return;
+      }
+
+      event.preventDefault();
+      treeEl.addClass("is-root-drop-target");
+    });
+    this.registerDomEvent(treeEl, "dragleave", (event) => {
+      if (!treeEl.contains(event.relatedTarget as Node | null)) {
+        treeEl.removeClass("is-root-drop-target");
+      }
+    });
+    this.registerDomEvent(treeEl, "drop", (event) => {
+      if (this.isOverTreeRow(event)) {
+        return;
+      }
+
+      treeEl.removeClass("is-root-drop-target");
+      const payload = this.readDragPayload(event);
+      if (!payload) {
+        return;
+      }
+
+      if (payload.type !== "folder") {
+        new Notice("文件需要移动到具体虚拟文件夹");
+        return;
+      }
+
+      event.preventDefault();
+      event.stopPropagation();
+      void this.handleDrop(payload, []);
+    });
+  }
+
+  private isOverTreeRow(event: DragEvent): boolean {
+    return event.target instanceof Element && event.target.closest(".virtual-folders-row") !== null;
   }
 
   private readDragPayload(event: DragEvent): DragPayload | null {
