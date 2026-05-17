@@ -1,7 +1,7 @@
 {
   "id": "virtual-folders",
   "name": "Virtual Folders",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "minAppVersion": "0.15.0",
   "description": "Render read-only virtual folder trees from Markdown frontmatter paths.",
   "author": "Jinliang Jian",
