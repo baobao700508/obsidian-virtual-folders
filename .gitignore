@@ -3,3 +3,8 @@ node_modules/
 data.json
 .DS_Store
 tmp/
+
+# 本地 MCP / Agent 配置，可能包含 API key 或本机路径
+.mcp.json
+.codex/config.toml
+.claude/settings.local.json
